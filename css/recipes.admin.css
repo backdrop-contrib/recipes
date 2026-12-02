@@ -46,14 +46,14 @@
 
   .recipe-permissions--already-granted,
   .recipe-permissions--already-denied {
-    color: #CFDE56;
+    color: var(--gin-color-green, #CFDE56);
   }
 
   .recipe-permissions--override-granted,
   .recipe-permissions--override-denied {
     svg.icon {
-      background-color: #FCE400;
-      color: #fff;
+      background-color: var(--gin-color-warning, #FCE400);
+      color: var(--gin-bg-layer, #fff);
       padding: 0;
       border-radius: 2px;
     }
