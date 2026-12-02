@@ -450,28 +450,34 @@ function _recipes_apply__dependencies(string $signature, array $system_info, arr
   $rollback_info = array();
 
   // First, apply dependencies for the recipe's dependent recipes.
-  foreach ($recipe['dependencies']['recipe'] as $dependency_name => $dependency_status) {
-    $currently_active = recipes_is_active($dependency_name);
-    if ($dependency_status === TRUE && !isset($recipes_applied[$dependency_name]) && !$currently_active) {
-      $recipes_applied[$dependency_name] = TRUE;
-      $rollback_info['recipe'][$dependency_name] = $currently_active;
-      recipes_apply_recipe($dependency_name);
+  if (!empty($recipe['dependencies']['recipe']) && is_array($recipe['dependencies']['recipe'])) {
+    foreach ($recipe['dependencies']['recipe'] as $dependency_name => $dependency_status) {
+      $currently_active = recipes_is_active($dependency_name);
+      if ($dependency_status === TRUE && !isset($recipes_applied[$dependency_name]) && !$currently_active) {
+        $recipes_applied[$dependency_name] = TRUE;
+        $rollback_info['recipe'][$dependency_name] = $currently_active;
+        recipes_apply_recipe($dependency_name);
+      }
     }
   }
 
   // Enable dependent modules.
-  foreach ($recipe['dependencies']['module'] as $module_name => $enabled) {
-    if (!module_exists($module_name) && $enabled) {
-      module_enable(array($module_name), TRUE);
-      $rollback_info['module'][$module_name] = FALSE;
+  if (!empty($recipe['dependencies']['module']) && is_array($recipe['dependencies']['module'])) {
+    foreach ($recipe['dependencies']['module'] as $module_name => $enabled) {
+      if (!module_exists($module_name) && $enabled) {
+        module_enable(array($module_name), TRUE);
+        $rollback_info['module'][$module_name] = FALSE;
+      }
     }
   }
 
   // Enable dependent themes.
-  foreach ($recipe['dependencies']['theme'] as $theme_name => $enabled) {
-    if (!theme_get_setting('theme', $theme_name) && $enabled) {
-      theme_enable(array($theme_name));
-      $rollback_info['theme'][$theme_name] = FALSE;
+  if (!empty($recipe['dependencies']['theme']) && is_array($recipe['dependencies']['theme'])) {
+    foreach ($recipe['dependencies']['theme'] as $theme_name => $enabled) {
+      if (!theme_get_setting('theme', $theme_name) && $enabled) {
+        theme_enable(array($theme_name));
+        $rollback_info['theme'][$theme_name] = FALSE;
+      }
     }
   }
 
