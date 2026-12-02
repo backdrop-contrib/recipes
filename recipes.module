@@ -638,7 +638,7 @@ function recipes_requirements_is_changed(array $recipe) {
  */
 function recipes_mark_active($recipe_signature) {
   $recipes_installed = config('recipes.installed');
-  $active_recipes = $recipes_installed->get('active');
+  $active_recipes = $recipes_installed->get('active') ?? [];
   if (!in_array($recipe_signature, $active_recipes)) {
     $active_recipes[$recipe_signature] = time();
     $recipes_installed->set('active', $active_recipes);
