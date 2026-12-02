@@ -949,6 +949,7 @@ function _recipes_list__dependencies__recipe(string $signature, array $system_in
  */
 function _recipes_list__dependencies__module(string $signature, array $system_info) {
   $recipe = recipes_load($signature);
+  $is_rollback = strpos($signature, 'rollback|') === 0;
   $markup = '<h4>' . t('Modules') . '</h4>';
   $headers = array();
   $rows = array();
@@ -964,12 +965,12 @@ function _recipes_list__dependencies__module(string $signature, array $system_in
       $class = [];
       if ($needed_active && !$currently_active && $is_present) {
         $class[] = 'report-warning';
-        $status = t('Will be enabled');
+        $status = $is_rollback ? t('Will be re-enabled') : t('Will be enabled');
         $title = t('New');
       }
       elseif (!$needed_active && $currently_active) {
         $class[] = 'report-error';
-        $status = t('Must be disabled before applying');
+        $status = $is_rollback ? t('Will be disabled again') : t('Must be disabled before applying');
         $title = t('Error');
       }
       elseif ($needed_active && $currently_active) {
@@ -1020,6 +1021,7 @@ function _recipes_list__dependencies__module(string $signature, array $system_in
  *   Markup containing the module dependencies of the recipe.
  */
 function _recipes_list__dependencies__theme(string $signature, array $system_info) {
+  $is_rollback = strpos($signature, 'rollback|') === 0;
   $markup = '<h4>' . t('Themes') . '</h4>';
   $headers = array();
   $rows = array();
@@ -1036,12 +1038,12 @@ function _recipes_list__dependencies__theme(string $signature, array $system_inf
       $class = [];
       if ($needed_active && !$currently_active && $is_present) {
         $class[] = 'report-warning';
-        $status = t('Will be enabled');
+        $status = $is_rollback ? t('Will be re-enabled') : t('Will be enabled');
         $title = t('New');
       }
       elseif (!$needed_active && $currently_active) {
         $class[] = 'report-warning';
-        $status = t('Must be disabled before applying this recipe');
+        $status = $is_rollback ? t('Will be disabled again') : t('Must be disabled before applying this recipe');
         $title = t('Warning');
       }
       elseif ($needed_active && $currently_active) {

@@ -3,12 +3,13 @@
     margin: 1em 0;
     padding: 7px 13px;
     border-radius: 4px;
-    background-color: #fff;
-    border: 2px solid #EAEAEA;
+    background-color: transparent;
+    border: 2px solid transparent;
   }
 
   .form-item-search {
     display: inline-block;
+    padding-inline-end: 1rem;
   }
 }
 

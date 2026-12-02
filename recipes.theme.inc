@@ -35,7 +35,7 @@ function theme_recipes_inspect($variables) {
   $inspect = array();
   backdrop_set_title($variables['title']);
   $inspect['subtitle'] = $variables['subtitle'] ?? '';
-  $inspect['actions'] = $variables['actions'] ?? array();
+  $inspect['actions'] = !empty($variables['actions']['#links']) ? $variables['actions'] : array();
   foreach ($variables['blocks'] as $key => $block) {
     if (!empty($block['message'])) {
       $block['content'] = '<p>' . $block['message'] . '</p>' . $block['content'];
