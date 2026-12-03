@@ -771,7 +771,7 @@ function _recipes_list__overrides(string $signature, array $system_info) {
         foreach ($perms as $key => $value) {
           $valid_permissions[$key] = array(
             'module' => $module,
-            'label' => check_plain($value['title']),
+            'label' => $value['title'],
             'description' => isset($value['description']) ? filter_xss_admin($value['description']) : '',
             'restrict access' => isset($value['restrict access']) ? (bool) $value['restrict access'] : FALSE,
             'warning' => isset($value['warning']) ? filter_xss_admin($value['warning']) : '',

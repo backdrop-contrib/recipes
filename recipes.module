@@ -138,6 +138,13 @@ function recipes_theme() {
         ),
       ),
     ),
+    'label_machine_name__recipe' => array(
+      'variables' => array(
+        'label' => NULL,
+        'machine_name' => NULL,
+      ),
+      'file' => 'recipes.theme.inc',
+    ),
   );
 }
 

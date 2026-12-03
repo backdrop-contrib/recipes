@@ -111,3 +111,27 @@ function theme_recipes_fieldset($variables) {
 
   return theme('table', $table);
 }
+
+/**
+ * Returns HTML for the display of a label and its machine name. Based on the
+ * core implementation of theme_label_machine_name(). Uses filter_xss_admin()
+ * for the label since permissions labels can contain HTML.
+ *
+ * @param array $variables
+ *   An associative array containing:
+ *   - label: The human-readable label.
+ *   - machine_name: (optional) The machine-safe name.
+ *
+ * @ingroup themeable
+ */
+function theme_label_machine_name__recipe($variables) {
+  $output = '<div class="label">' . filter_xss_admin($variables['label']) . '</div>';
+
+  if (!empty($variables['machine_name'])) {
+    $machine_name = t('Machine name: @machine_name', array('@machine_name' => $variables['machine_name']));
+    $output .= '<div class="machine-name">(' . $machine_name . ')</div>';
+  }
+
+  return $output;
+}
+
