@@ -440,7 +440,7 @@ function recipes_apply_recipe(string $signature, bool $force = FALSE) {
   }
 
   // Set a message.
-  $message = 'The <em>%recipe</em> has been applied to this site.';
+  $message = 'The <em>%recipe</em> recipe has been applied to this site.';
   $replacements = array('%recipe' => $recipe['label'] ?? $recipe['name']);
   backdrop_set_message(t($message, $replacements));
 }
