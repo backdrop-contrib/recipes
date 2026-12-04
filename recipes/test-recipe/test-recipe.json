@@ -1,0 +1,41 @@
+{
+	"name": "test-recipe",
+	"label": "Test Recipe in the Recipes Module",
+	"description": "A test recipe for the Recipes module that shows various things a recipe can do.",
+	"project-type": "module",
+	"project-name": "recipes",
+	"group": "Throwaway tests",
+	"dependencies": {
+		"module": {
+			"paragraphs": true,
+			"system": true
+		},
+		"theme": {
+			"gin": true
+		},
+		"layout_template": {
+			"boxton": true
+		}
+	},
+	"overrides": {
+		"config": {
+			"system.core": {
+				"admin_theme": "gin"
+			}
+		},
+		"state": {
+			"maintenance_mode": true
+		},
+		"permission": {
+      "administrator": {
+        "administer site configuration": true
+      },
+      "editor": {
+        "administer site configuration": false
+      },
+      "anonymous": {
+        "post comments": true
+      }
+    }
+	}
+}
