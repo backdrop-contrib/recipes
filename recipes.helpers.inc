@@ -791,13 +791,12 @@ function _recipes_list__overrides(string $signature, array $system_info) {
       $permission_defaults_added = array();
       foreach ($overrides['permission'] as $override_role_name => $needed_permissions) {
         foreach ($needed_permissions as $permission_name => $needed_value) {
-          if (!isset($valid_permissions[$permission_name])) {
+          $module_name = $valid_permissions[$permission_name]['module'] ?? 'Unknown*';
+          if (!isset($valid_permissions[$permission_name]) && !in_array($permission_name, $invalid)) {
             $invalid[] = $permission_name;
-            continue;
           }
           // Populate defaults.
           if (!isset($permission_defaults_added[$module_name][$permission_name])) {
-            $module_name = $valid_permissions[$permission_name]['module'];
             foreach ($roles as $role_name => $role_object) {
               $current_value = in_array($permission_name, $role_object->permissions);
               $matrix[$module_name][$permission_name][$role_name] = $current_value ? 'info-granted' : 'info-denied';
@@ -864,7 +863,7 @@ function _recipes_list__overrides(string $signature, array $system_info) {
         'attributes' => array('id' => 'permissions'),
       ));
       if (!empty($invalid)) {
-        $markup .= '<p>' . t('Invalid permissions which will be skipped: @permissions', array('@permissions' => implode(', ', $invalid))) . '</p>';
+        $markup .= '<p class="description">' . t('*Unknown permissions which may be created by this recipe (if they do not exist when applying the recipe, they will be skipped): @permissions', array('@permissions' => implode(', ', $invalid))) . '</p>';
       }
     }
   }
