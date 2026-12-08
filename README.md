@@ -48,11 +48,12 @@ complete text.
 Current Maintainers
 -------------------
 
-- Jen Lampton (https://github.com/jenlampton)
+- [Jen Lampton](https://github.com/jenlampton)
+- [Laryn Kragt Bakker](https://github.com/laryn)
 - Seeking additional maintainers.
 
 
 Credits
 -------
 
-- Craeated for Backdrop CMS by Jen Lampton (https://github.com/jenlampton).
+- Craeated for Backdrop CMS by [Jen Lampton](https://github.com/jenlampton).
