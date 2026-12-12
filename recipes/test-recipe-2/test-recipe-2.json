@@ -1,0 +1,21 @@
+{
+  "name": "test-recipe-2",
+  "label": "Second Test Recipe in the Recipes Module",
+  "description": "A test recipe for the Recipes module that depends on another recipe.",
+  "project-type": "module",
+  "project-name": "recipes",
+  "group": "Throwaway tests",
+  "dependencies": {
+    "recipe": {
+      "module:recipes:test-recipe": true
+    }
+  },
+  "overrides": {
+    "config": {
+      "field.instance.node.card.field_tags": {
+        "description": "Help text added in the second recipe.",
+        "required": true
+      }
+    }
+  }
+}
