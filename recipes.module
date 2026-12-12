@@ -57,7 +57,7 @@ function recipes_permission() {
     ),
     'manage recipes' => array(
       'title' => t('Manage recipes'),
-      'description' => t('Enable, Disable, and Revert recipes.'),
+      'description' => t('Inspect, Detach, Roll back, Apply, and Force recipes, including recipe-based configuration and user permission changes.'),
       'restrict access' => TRUE,
       'warning' => t('People who can manage recipes will also be able to make changes to sensitive configuration settings and permissions.'),
     ),
